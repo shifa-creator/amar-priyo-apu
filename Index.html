@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>প্রিয় আপুর জন্য 💙</title>
+
+  <!-- Premium Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+
+  <style>
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --blue: #1769e0;
+      --dark-blue: #092f70;
+      --light-blue: #dcecff;
+      --red: #d92f45;
+      --text: #354052;
+      --white: #ffffff;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow: hidden;
+
+      font-family: "Noto Sans Bengali", sans-serif;
+
+      background:
+        radial-gradient(
+          circle at 10% 10%,
+          rgba(23, 105, 224, 0.18),
+          transparent 32%
+        ),
+        radial-gradient(
+          circle at 90% 90%,
+          rgba(217, 47, 69, 0.12),
+          transparent 30%
+        ),
+        linear-gradient(
+          135deg,
+          #edf5ff,
+          #ffffff,
+          #f8fbff
+        );
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+
+    /* =========================
+       FLOATING BLUE HEARTS
+    ========================== */
+
+    .love {
+      position: fixed;
+      bottom: -60px;
+
+      color: #1769e0;
+
+      font-size: 22px;
+
+      pointer-events: none;
+
+      z-index: 1;
+
+      opacity: 0;
+
+      animation: loveUp linear infinite;
+    }
+
+    .love.red {
+      color: #d92f45;
+    }
+
+    @keyframes loveUp {
+
+      0% {
+        transform:
+          translateY(0)
+          translateX(0)
+          rotate(0deg)
+          scale(.7);
+
+        opacity: 0;
+      }
+
+      15% {
+        opacity: .75;
+      }
+
+      50% {
+        transform:
+          translateY(-50vh)
+          translateX(25px)
+          rotate(15deg)
+          scale(1);
+      }
+
+      100% {
+        transform:
+          translateY(-115vh)
+          translateX(-25px)
+          rotate(-15deg)
+          scale(1.15);
+
+        opacity: 0;
+      }
+    }
+
+
+    /* =========================
+       SOFT BACKGROUND LIGHT
+    ========================== */
+
+    .glow {
+      position: fixed;
+
+      width: 380px;
+      height: 380px;
+
+      border-radius: 50%;
+
+      filter: blur(100px);
+
+      pointer-events: none;
+    }
+
+    .glow.one {
+      background: rgba(23,105,224,.13);
+      top: -180px;
+      left: -150px;
+    }
+
+    .glow.two {
+      background: rgba(217,47,69,.09);
+      bottom: -180px;
+      right: -150px;
+    }
+
+
+    /* =========================
+       ENVELOPE
+    ========================== */
+
+    .envelope-screen {
+      position: fixed;
+      inset: 0;
+
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+
+      z-index: 50;
+
+      transition:
+        opacity 1s ease,
+        transform 1s ease;
+    }
+
+    .envelope-screen.hide {
+      opacity: 0;
+      transform: scale(1.15);
+      pointer-events: none;
+    }
+
+    .envelope-wrapper {
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .envelope {
+      position: relative;
+
+      width: 320px;
+      height: 215px;
+
+      background: linear-gradient(
+        145deg,
+        #2777e8,
+        #0b3c8a
+      );
+
+      border-radius: 15px;
+
+      box-shadow:
+        0 25px 70px rgba(9,47,112,.25);
+
+      overflow: hidden;
+    }
+
+    .flap {
+      position: absolute;
+
+      top: 0;
+      left: 0;
+
+      width: 0;
+      height: 0;
+
+      border-left: 160px solid transparent;
+      border-right: 160px solid transparent;
+      border-top: 120px solid #3985ed;
+
+      z-index: 5;
+    }
+
+    .bottom-left {
+      position: absolute;
+
+      bottom: 0;
+      left: 0;
+
+      width: 0;
+      height: 0;
+
+      border-left: 160px solid #0d4a9e;
+      border-top: 115px solid transparent;
+
+      z-index: 4;
+    }
+
+    .bottom-right {
+      position: absolute;
+
+      bottom: 0;
+      right: 0;
+
+      width: 0;
+      height: 0;
+
+      border-right: 160px solid #092f70;
+      border-top: 115px solid transparent;
+
+      z-index: 4;
+    }
+
+    .seal {
+      position: absolute;
+
+      left: 50%;
+      top: 100px;
+
+      transform: translateX(-50%);
+
+      width: 64px;
+      height: 64px;
+
+      border-radius: 50%;
+
+      background: white;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      font-size: 29px;
+
+      box-shadow:
+        0 8px 25px rgba(0,0,0,.18);
+
+      z-index: 10;
+
+      transition: .3s;
+    }
+
+    .envelope-wrapper:hover .seal {
+      transform:
+        translateX(-50%)
+        scale(1.12);
+    }
+
+    .open-text {
+      margin-top: 25px;
+
+      font-family: "Playfair Display", serif;
+
+      color: #0b3c8a;
+
+      font-size: 18px;
+
+      letter-spacing: 1px;
+    }
+
+    .open-text small {
+      display: block;
+
+      margin-top: 7px;
+
+      font-family: "Noto Sans Bengali", sans-serif;
+
+      color: #d92f45;
+
+      font-size: 14px;
+    }
+
+
+    /* =========================
+       CARD
+    ========================== */
+
+    .card-container {
+      width: 100%;
+      min-height: 100vh;
+
+      padding: 25px 15px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      opacity: 0;
+
+      transform:
+        scale(.82)
+        translateY(40px);
+
+      pointer-events: none;
+
+      transition:
+        opacity 1.2s ease,
+        transform 1.2s cubic-bezier(.2,.8,.2,1);
+    }
+
+    .card-container.show {
+      opacity: 1;
+
+      transform:
+        scale(1)
+        translateY(0);
+
+      pointer-events: auto;
+    }
+
+
+    .card {
+      position: relative;
+
+      width: min(94%, 570px);
+
+      max-height: 94vh;
+
+      overflow-y: auto;
+
+      padding: 42px 32px 34px;
+
+      background:
+        linear-gradient(
+          145deg,
+          rgba(255,255,255,.96),
+          rgba(247,251,255,.93)
+        );
+
+      border-radius: 32px;
+
+      border: 1px solid rgba(255,255,255,.95);
+
+      box-shadow:
+        0 35px 90px rgba(9,47,112,.16),
+        0 8px 25px rgba(217,47,69,.07);
+
+      text-align: center;
+    }
+
+    .card::before {
+      content: "";
+
+      position: absolute;
+
+      top: 0;
+      left: 0;
+      right: 0;
+
+      height: 5px;
+
+      background:
+        linear-gradient(
+          90deg,
+          #1769e0,
+          #4d94ed,
+          #d92f45
+        );
+    }
+
+
+    /* =========================
+       HEADING
+    ========================== */
+
+    .little {
+      font-family: "Playfair Display", serif;
+
+      font-size: 13px;
+
+      color: #1769e0;
+
+      letter-spacing: 3px;
+
+      text-transform: uppercase;
+
+      margin-bottom: 8px;
+    }
+
+    .birthday {
+      font-family: "Playfair Display", serif;
+
+      font-size: clamp(38px, 9vw, 52px);
+
+      font-weight: 600;
+
+      line-height: 1.15;
+
+      background:
+        linear-gradient(
+          90deg,
+          #0a3d91,
+          #1769e0,
+          #b21f32
+        );
+
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+
+    /* =========================
+       PRIYO APU TEXT
+    ========================== */
+
+    .apu-title {
+      margin-top: 8px;
+
+      font-family: "Great Vibes", cursive;
+
+      font-size: 48px;
+
+      color: #d92f45;
+
+      line-height: 1.2;
+
+      text-shadow:
+        0 4px 15px rgba(217,47,69,.12);
+    }
+
+
+    /* =========================
+       NAME / PHOTO REPLACEMENT
+    ========================== */
+
+    .name-circle {
+      position: relative;
+
+      width: 175px;
+      height: 175px;
+
+      margin: 25px auto 18px;
+
+      border-radius: 50%;
+
+      background:
+        linear-gradient(
+          145deg,
+          #1769e0,
+          #4d94ed,
+          #d92f45
+        );
+
+      padding: 5px;
+
+      box-shadow:
+        0 15px 40px rgba(23,105,224,.18);
+
+      animation: gentleFloat 3s ease-in-out infinite;
+    }
+
+    .name-circle::before {
+      content: "";
+
+      position: absolute;
+
+      inset: -8px;
+
+      border: 1px dashed rgba(23,105,224,.35);
+
+      border-radius: 50%;
+
+      animation: spin 15s linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .name-inner {
+      width: 100%;
+      height: 100%;
+
+      border-radius: 50%;
+
+      background:
+        linear-gradient(
+          145deg,
+          #ffffff,
+          #edf5ff
+        );
+
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+
+      border: 5px solid white;
+
+      position: relative;
+    }
+
+    .name-inner .heart {
+      font-size: 32px;
+
+      margin-bottom: 3px;
+    }
+
+    .name-inner .main-name {
+      font-family: "Great Vibes", cursive;
+
+      font-size: 39px;
+
+      color: #0b4da2;
+    }
+
+    .name-inner .sub-name {
+      font-size: 13px;
+
+      color: #d92f45;
+
+      margin-top: -3px;
+    }
+
+    @keyframes gentleFloat {
+
+      0%,100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-6px);
+      }
+    }
+
+
+    /* =========================
+       CAKE
+    ========================== */
+
+    .cake {
+      font-size: 60px;
+
+      margin: 7px 0 15px;
+
+      animation: cake 2.5s ease-in-out infinite;
+    }
+
+    @keyframes cake {
+
+      0%,100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-6px);
+      }
+    }
+
+
+    /* =========================
+       HUMAN MESSAGE
+    ========================== */
+
+    .message {
+      max-width: 460px;
+
+      margin: auto;
+
+      font-size: 17px;
+
+      line-height: 2;
+
+      color: #3e4858;
+    }
+
+    .message .highlight {
+      color: #1769e0;
+
+      font-weight: 600;
+    }
+
+    .divider {
+      width: 90px;
+      height: 2px;
+
+      margin: 22px auto;
+
+      background:
+        linear-gradient(
+          90deg,
+          #1769e0,
+          #d92f45
+        );
+
+      border-radius: 20px;
+    }
+
+    .second-message {
+      max-width: 450px;
+
+      margin: auto;
+
+      font-size: 15.5px;
+
+      line-height: 1.95;
+
+      color: #687386;
+    }
+
+
+    /* =========================
+       DUA
+    ========================== */
+
+    .dua {
+      margin-top: 24px;
+
+      padding: 19px;
+
+      border-radius: 20px;
+
+      background:
+        linear-gradient(
+          135deg,
+          rgba(23,105,224,.06),
+          rgba(217,47,69,.05)
+        );
+
+      border-left: 3px solid #1769e0;
+      border-right: 3px solid #d92f45;
+
+      font-size: 15px;
+
+      line-height: 1.95;
+
+      color: #4d596a;
+    }
+
+    .dua strong {
+      color: #d92f45;
+    }
+
+
+    /* =========================
+       END
+    ========================== */
+
+    .ending {
+      margin-top: 24px;
+
+      font-family: "Great Vibes", cursive;
+
+      font-size: 28px;
+
+      color: #1769e0;
+    }
+
+    .footer {
+      margin-top: 5px;
+
+      font-family: "Playfair Display", serif;
+
+      font-style: italic;
+
+      font-size: 13px;
+
+      color: #8b95a5;
+    }
+
+
+    /* =========================
+       MOBILE
+    ========================== */
+
+    @media (max-width: 600px) {
+
+      .envelope {
+        width: 280px;
+        height: 190px;
+      }
+
+      .flap {
+        border-left-width: 140px;
+        border-right-width: 140px;
+        border-top-width: 105px;
+      }
+
+      .bottom-left {
+        border-left-width: 140px;
+        border-top-width: 100px;
+      }
+
+      .bottom-right {
+        border-right-width: 140px;
+        border-top-width: 100px;
+      }
+
+      .seal {
+        top: 88px;
+      }
+
+      .card {
+        padding: 38px 20px 30px;
+      }
+
+      .apu-title {
+        font-size: 42px;
+      }
+
+      .name-circle {
+        width: 155px;
+        height: 155px;
+      }
+
+      .name-inner .main-name {
+        font-size: 35px;
+      }
+
+      .message {
+        font-size: 15.5px;
+      }
+
+      .second-message {
+        font-size: 14.5px;
+      }
+
+      .dua {
+        font-size: 14px;
+      }
+    }
+
+  </style>
+</head>
+
+
+<body>
+
+  <!-- Background -->
+
+  <div class="glow one"></div>
+  <div class="glow two"></div>
+
+
+  <!-- Floating Loves -->
+
+  <span class="love" style="left:5%; animation-duration:8s; animation-delay:0s;">💙</span>
+  <span class="love" style="left:12%; animation-duration:10s; animation-delay:2s;">💙</span>
+  <span class="love red" style="left:20%; animation-duration:9s; animation-delay:4s;">❤️</span>
+  <span class="love" style="left:29%; animation-duration:11s; animation-delay:1s;">💙</span>
+  <span class="love" style="left:38%; animation-duration:8s; animation-delay:3s;">💙</span>
+  <span class="love red" style="left:47%; animation-duration:10s; animation-delay:5s;">❤️</span>
+  <span class="love" style="left:57%; animation-duration:9s; animation-delay:1s;">💙</span>
+  <span class="love" style="left:66%; animation-duration:11s; animation-delay:4s;">💙</span>
+  <span class="love red" style="left:76%; animation-duration:8s; animation-delay:2s;">❤️</span>
+  <span class="love" style="left:86%; animation-duration:10s; animation-delay:0s;">💙</span>
+  <span class="love" style="left:94%; animation-duration:9s; animation-delay:3s;">💙</span>
+
+
+  <!-- =========================
+       ENVELOPE
+  ========================== -->
+
+  <div
+    class="envelope-screen"
+    id="envelopeScreen"
+  >
+
+    <div
+      class="envelope-wrapper"
+      onclick="openLetter()"
+    >
+
+      <div class="envelope">
+
+        <div class="flap"></div>
+
+        <div class="bottom-left"></div>
+
+        <div class="bottom-right"></div>
+
+        <div class="seal">
+          ❤️
+        </div>
+
+      </div>
+
+      <div class="open-text">
+
+        A little surprise for you
+
+        <small>
+          💌 চিঠিটা খুলতে touch করুন
+        </small>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- =========================
+       CARD
+  ========================== -->
+
+  <div
+    class="card-container"
+    id="cardContainer"
+  >
+
+    <div class="card">
+
+
+      <div class="little">
+        A Special Day • A Special Wish
+      </div>
+
+
+      <div class="birthday">
+        Happy Birthday
+      </div>
+
+
+      <div class="apu-title">
+        প্রিয় আপু
+      </div>
+
+
+      <!-- Name / Photo replacement -->
+
+      <div class="name-circle">
+
+        <div class="name-inner">
+
+          <div class="heart">
+            💙
+          </div>
+
+          <div class="main-name">
+            আমার আপু
+          </div>
+
+          <div class="sub-name">
+            আমার প্রিয় মানুষদের একজন ❤️
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <div class="cake">
+        🎂
+      </div>
+
+
+      <!-- Human message -->
+
+      <div class="message">
+
+        আজকে তোমার জন্মদিন,
+        তাই অনেক কিছু লিখতে ইচ্ছে করছে।
+        কিন্তু সত্যি বলতে,
+        কিছু মানুষকে নিয়ে যতই লিখি না কেন,
+        মনে হয় কথাগুলো ঠিকমতো বলা হয়ে ওঠে না।
+
+        <br><br>
+
+        তুমি আমার কাছে শুধু
+        <span class="highlight">“আপু”</span>
+        নও—
+        তোমার জন্য সবসময় আলাদা একটা
+        ভালোবাসা আর সম্মান আছে। 💙
+
+      </div>
+
+
+      <div class="divider"></div>
+
+
+      <div class="second-message">
+
+        জীবনে সবসময় সবকিছু আমাদের
+        মনের মতো হয় না।
+        কখনো ভালো সময় আসে,
+        কখনো একটু কঠিন সময়ও আসে।
+
+        <br><br>
+
+        কিন্তু আমার মন থেকে চাওয়া থাকবে,
+        যত দিন যাবে,
+        তোমার জীবনে ভালো থাকার কারণগুলো
+        যেন আরও বাড়তে থাকে।
+
+        <br><br>
+
+        তোমার হাসিটা যেন কখনো হারিয়ে না যায়,
+        আর তোমার নিজের জন্য দেখা
+        সুন্দর স্বপ্নগুলো যেন একদিন
+        সত্যি হয়। ❤️
+
+      </div>
+
+
+      <!-- Dua -->
+
+      <div class="dua">
+
+        🤲 আল্লাহ তোমাকে সবসময়
+        সুস্থ ও ভালো রাখুন।
+
+        <br>
+
+        তোমার জীবনটা শান্তি,
+        সুখ আর বরকতে ভরে উঠুক।
+
+        <br>
+
+        মন থেকে করা প্রতিটি ভালো চাওয়া
+        কবুল হোক।
+
+        <br><br>
+
+        <strong>
+          আর হ্যাঁ,
+          আজকের দিনটা খুব সুন্দর করে কাটাও।
+          কারণ আজকের দিনটা তোমার। ❤️
+        </strong>
+
+      </div>
+
+
+      <div class="ending">
+        Happy Birthday, Priyo Apu 💙
+      </div>
+
+
+      <div class="footer">
+        With lots of love, prayers &amp; warm wishes
+      </div>
+
+
+    </div>
+
+  </div>
+
+
+  <script>
+
+    function openLetter() {
+
+      const envelope =
+        document.getElementById("envelopeScreen");
+
+      const card =
+        document.getElementById("cardContainer");
+
+
+      envelope.classList.add("hide");
+
+
+      setTimeout(function () {
+
+        card.classList.add("show");
+
+        createExtraLoves();
+
+      }, 650);
+
+    }
+
+
+    function createExtraLoves() {
+
+      const symbols = [
+        "💙",
+        "💙",
+        "💙",
+        "❤️",
+        "✨"
+      ];
+
+
+      for (let i = 0; i < 35; i++) {
+
+        setTimeout(function () {
+
+          const love =
+            document.createElement("div");
+
+
+          love.className =
+            "love";
+
+
+          love.innerHTML =
+            symbols[
+              Math.floor(
+                Math.random() * symbols.length
+              )
+            ];
+
+
+          love.style.left =
+            Math.random() * 100 + "vw";
+
+
+          love.style.fontSize =
+            (16 + Math.random() * 18) + "px";
+
+
+          love.style.animationDuration =
+            (5 + Math.random() * 5) + "s";
+
+
+          document.body.appendChild(love);
+
+
+          setTimeout(function () {
+            love.remove();
+          }, 10000);
+
+
+        }, i * 180);
+
+      }
+
+    }
+
+  </script>
+
+</body>
+</html>
